@@ -14,6 +14,12 @@
 
 知乎文章同步和图片上传工具只在[来源表](SOURCES.md)中记录版本。安装脚本只链接 `skills/` 下的目录。
 
+## 变更记录
+
+日常修改和试用都在 `dev` 上进行。验证通过后，直接将 Pull Request（PR）合入默认分支 `main`。提交信息和 PR 使用英文，Skill 内容不限语言。可以在 [PR 列表](https://github.com/xuchi-0808/my-codex-skills/pulls?q=is%3Apr+base%3Amain+head%3Adev+sort%3Aupdated-desc) 查看每次为什么改、用法有什么变化，以及实际验证了什么。
+
+通过软链接安装的 Skill 会跟随本地工作目录。切换分支或编辑文件后，本机使用的内容也会随之变化。
+
 ## 在本机使用
 
 在 macOS 或 Linux 上克隆仓库，放在以后会保留的位置。以下命令都在仓库根目录执行，使用 Python 3.9 或以上版本。
