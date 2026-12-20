@@ -6,8 +6,10 @@
 
 - 长期保留 `main` 和 `dev`。动手前用 `git status --short --branch` 确认分支和已有改动。所有修改和提交都在 `dev` 上完成，包括文档和维护脚本。只推送到 `origin/dev`，`main` 只通过 `dev` → `main` 的 PR 更新。
 - 每个 PR 聚焦一个主题。推送前先查是否已有开放的 `dev` → `main` PR。同一主题的补充提交跟随原 PR，独立改动留到下一条 PR，避免混入当前记录。
-- 创建普通 PR，标题写明改动对象和具体变化。按 [PR 模板](.github/pull_request_template.md) 说明原因、使用影响和实际验证结果。升级第三方 Skill 时附上新旧版本或提交链接。
-- 提交、推送、创建 PR 和合并按当次授权执行。创建 PR 后保留开放状态，除非另获合并授权。合并时优先选择 `Create a merge commit`，合并后继续保留 `dev`。
+- 所有提交（含合并提交）的标题和正文、PR 标题和正文及相关说明都用英文。标题写明改动对象和具体变化。Skill 内容、代码和仓内文档不限制语言。
+- 创建普通 PR，按 [PR 模板](.github/pull_request_template.md) 说明原因、使用影响和实际验证结果。升级第三方 Skill 时附上新旧版本或提交链接。
+- 本仓用 PR 留下变更记录。对已授权发布的改动，验证通过后直接合并本仓自己的 `dev` → `main` PR，无需另等人工批准。用户要求暂缓时保留开放状态。
+- 合并前核对分支和差异，用 `gh pr merge --merge --match-head-commit <已验证的提交号>` 合并，合并正文附上 `Signed-off-by`。保留 `dev`，合并后将本地 `main`、`dev` 快进到 `origin/main`，同步 `origin/dev`，工作目录留在 `dev`。若分支已分叉，先核对新增提交，不强推。
 
 ## 新增或更新
 

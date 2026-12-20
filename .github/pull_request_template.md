@@ -1,11 +1,11 @@
-## 为什么改
+## Motivation
 
-<!-- 哪个使用场景促成了这次改动？升级 Skill 时可附上新旧版本的链接。 -->
+<!-- What prompted this change? For skill upgrades, link to both the previous and new upstream versions. -->
 
-## 改了什么
+## Changes
 
-<!-- 说明改动前后的区别，以及是否需要调整安装步骤、依赖或用法。 -->
+<!-- Describe the change and how it affects installation, dependencies, or usage. -->
 
-## 如何验证
+## Validation
 
-<!-- 写出实际检查的场景和结果。文档可列出校验命令，有未验证的部分也请注明。 -->
+<!-- List the checks you ran, their results, and anything you could not verify. -->
