@@ -1,0 +1,3 @@
+interface:
+  display_name: "SVG 技术图"
+  short_description: "手写可编辑的 SVG 架构图和数据流图，按正文宽度渲染并检查"

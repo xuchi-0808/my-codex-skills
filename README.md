@@ -9,6 +9,7 @@
 | Skill | 适合做什么 | 运行条件 |
 | --- | --- | --- |
 | [drawio-skill](skills/drawio-skill/SKILL.md) | 画可编辑的架构图、流程图和时序图，导出后检查文字与连线 | draw.io 桌面版、Python 3。自动布局另需 Graphviz |
+| [svg-tech-diagram](skills/svg-tech-diagram/SKILL.md)（自编） | 绘制可编辑的 SVG 架构图、互联拓扑图和数据流图，也可按截图重绘 | 预览需要 `xmllint` 和 `rsvg-convert`（librsvg），视觉自检需要查看 PNG |
 | [skill-updates](skills/skill-updates/SKILL.md) | 比较已登记的 GitHub 来源，找出值得合入的改动 | Python 3 和已登录的 GitHub CLI |
 
 知乎文章同步和图片上传工具只在[来源表](SOURCES.md)中记录版本。安装脚本只链接 `skills/` 下的目录。

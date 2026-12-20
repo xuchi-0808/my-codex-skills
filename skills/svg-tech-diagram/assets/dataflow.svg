@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="336" viewBox="0 0 1040 336"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">数据读入与结果写回</title>
+  <desc id="description">计算单元从全局内存经输入缓冲区读入数据。计算结果经输出缓冲区写回全局内存。红色箭头表示读入，蓝色箭头表示写回。</desc>
+  <defs>
+    <marker id="read" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#cf462b"/>
+    </marker>
+    <marker id="write" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="13" refY="7" orient="auto">
+      <path d="M0 0 L14 7 L0 14 Z" fill="#236bc4"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="336" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Arial, Sarasa UI SC, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#192b3d">
+    <text x="26" y="46" font-size="31" font-weight="700">数据读入与结果写回</text>
+    <g id="legend" font-size="23" font-weight="500">
+      <path d="M745 37 H798" stroke="#cf462b" stroke-width="4" marker-end="url(#read)"/>
+      <text x="812" y="45">读入</text>
+      <path d="M951 37 H898" stroke="#236bc4" stroke-width="4" marker-end="url(#write)"/>
+      <text x="965" y="45">写回</text>
+    </g>
+    <g id="core">
+      <rect x="228" y="76" width="786" height="234" rx="14" fill="#f5f8fb"/>
+      <text x="248" y="112" font-size="23" font-weight="600" fill="#45586b">计算核心</text>
+    </g>
+    <g id="storage" fill="#eaf2fc" stroke="#8ba9ca" stroke-width="2">
+      <rect x="26" y="130" width="158" height="166" rx="10"/>
+      <rect x="270" y="132" width="170" height="76" rx="9"/>
+      <rect x="802" y="132" width="170" height="76" rx="9"/>
+    </g>
+    <rect id="compute" x="536" y="132" width="170" height="76" rx="9" fill="#e5f5ef" stroke="#69a794" stroke-width="2"/>
+    <g id="labels" font-size="25" font-weight="600" text-anchor="middle">
+      <text x="105" y="222">全局内存</text>
+      <text x="355" y="179">输入缓冲区</text>
+      <text x="621" y="179">计算单元</text>
+      <text x="887" y="179">输出缓冲区</text>
+    </g>
+    <g id="dataflow" fill="none" stroke-width="4" stroke-linejoin="round">
+      <g id="input" stroke="#cf462b" marker-end="url(#read)">
+        <path d="M185 170 H268"/>
+        <path d="M441 170 H534"/>
+      </g>
+      <g id="output" stroke="#236bc4" marker-end="url(#write)">
+        <path d="M707 170 H800"/>
+        <path d="M887 209 V266 H186"/>
+      </g>
+    </g>
+  </g>
+</svg>

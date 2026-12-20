@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="544" viewBox="0 0 1040 544"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">片上环形互联示例</title>
+  <desc id="description">调度器、两个计算单元和共享缓存连接到环形总线。主机接口和内存控制器也接入总线，分别连接 Host CPU 和外部内存。</desc>
+  <defs>
+    <marker id="start" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto">
+      <path d="M12 0 L0 6 L12 12 Z" fill="#45586b"/>
+    </marker>
+    <marker id="end" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#45586b"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="544" fill="#ffffff"/>
+  <g font-family="Helvetica Neue, Arial, Sarasa UI SC, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+     fill="#192b3d" text-anchor="middle" font-size="25" font-weight="600">
+    <g id="chip">
+      <rect x="26" y="24" width="988" height="394" rx="14" fill="#f5f8fb" stroke="#b8c8d8" stroke-width="2"/>
+      <text x="520" y="66" font-size="31" font-weight="700">片上环形互联示例</text>
+    </g>
+    <g id="modules" stroke-width="2">
+      <rect x="72" y="88" width="206" height="66" rx="9" fill="#fff4df" stroke="#d4aa60"/>
+      <rect x="302" y="88" width="206" height="66" rx="9" fill="#e5f5ef" stroke="#69a794"/>
+      <rect x="532" y="88" width="206" height="66" rx="9" fill="#e5f5ef" stroke="#69a794"/>
+      <rect x="762" y="88" width="206" height="66" rx="9" fill="#eaf2fc" stroke="#8ba9ca"/>
+      <text x="175" y="130">调度器</text>
+      <text x="405" y="130">计算单元 A</text>
+      <text x="635" y="130">计算单元 B</text>
+      <text x="865" y="130">共享缓存</text>
+    </g>
+    <g id="ring-bus">
+      <rect x="72" y="196" width="896" height="88" rx="44" fill="#bedbfb" stroke="#236bc4" stroke-width="2"/>
+      <rect x="90" y="214" width="860" height="52" rx="26" fill="#ffffff" stroke="#236bc4" stroke-width="2"/>
+      <text x="520" y="249" font-size="26">Ring Bus</text>
+    </g>
+    <g id="interfaces">
+      <rect x="187" y="326" width="206" height="66" rx="9" fill="#ffffff" stroke="#8ba9ca" stroke-width="2"/>
+      <rect x="647" y="326" width="206" height="66" rx="9" fill="#ffffff" stroke="#8ba9ca" stroke-width="2"/>
+      <text x="290" y="368">主机接口</text>
+      <text x="750" y="368">内存控制器</text>
+    </g>
+    <g id="external">
+      <rect x="187" y="452" width="206" height="66" rx="9" fill="#f5f8fb" stroke="#a2b3c4" stroke-width="2"/>
+      <rect x="647" y="452" width="206" height="66" rx="9" fill="#f5f8fb" stroke="#a2b3c4" stroke-width="2"/>
+      <text x="290" y="494">Host CPU</text>
+      <text x="750" y="494">外部内存</text>
+    </g>
+    <g id="links" fill="none" stroke="#45586b" stroke-width="4" marker-start="url(#start)" marker-end="url(#end)">
+      <path d="M175 162 V188"/>
+      <path d="M405 162 V188"/>
+      <path d="M635 162 V188"/>
+      <path d="M865 162 V188"/>
+      <path d="M290 292 V318"/>
+      <path d="M750 292 V318"/>
+      <path d="M290 400 V444"/>
+      <path d="M750 400 V444"/>
+    </g>
+  </g>
+</svg>
