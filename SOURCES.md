@@ -12,6 +12,8 @@
 
 以 Agents365-ai 仓库的 `skills/drawio-skill/` 为基线。完整保留了原有的图形索引署名，另外带上三份许可正文，单独复制这个目录时也请保留它们。
 
+本地改动集中在 `SKILL.md`。删除 Codex 校验器不接受的四个顶层字段，版本仍在 `metadata.version` 中。预览图需要实际打开检查，修正后再次查看。无法完成检查时明确标注未验证。
+
 - [主项目 MIT 许可](skills/drawio-skill/LICENSE) 来自同一提交的仓库根目录。
 - [图形索引及署名](skills/drawio-skill/data/SHAPE-INDEX-NOTICE.md)、形状检索脚本和 Mermaid 参考资料涉及 [jgraph/drawio-mcp](https://github.com/jgraph/drawio-mcp)，随附 [Apache-2.0 许可](skills/drawio-skill/data/LICENSE-drawio-mcp)。
 - [图标名称清单](skills/drawio-skill/data/lobe-icons.json) 对应 [Lobe Icons v1.91.0](https://github.com/lobehub/lobe-icons/tree/v1.91.0)，随附 [MIT 许可](skills/drawio-skill/data/LICENSE-lobe-icons)。仓内没有打包其图标文件。
