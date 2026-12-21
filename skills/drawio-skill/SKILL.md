@@ -7,6 +7,8 @@ metadata: {"openclaw":{"requires":{"anyBins":["draw.io","drawio"]},"emoji":"📐
 
 # Draw.io Diagrams
 
+Upstream: [Agents365-ai/drawio-skill](https://github.com/Agents365-ai/drawio-skill/tree/2ee141e0ff183ce76dc405370aeb142c6961aa45/skills/drawio-skill), version 2.1.0 ([MIT](LICENSE)). This snapshot includes documentation updates after the release. Local changes adapt the Codex metadata and visual checks.
+
 ## Overview
 
 Generate `.drawio` XML files and export to PNG/SVG/PDF/JPG locally using the native draw.io desktop app CLI.
