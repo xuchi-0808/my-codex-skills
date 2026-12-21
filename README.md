@@ -2,17 +2,17 @@
 
 这是我自己用的 Codex Skills 集合。有些是为自己的工作流程写的，有些来自其他作者，我会按需要修改。这里保留我实际使用的版本，上游有值得采用的变化时再合入。
 
-**本仓库不声明全部内容为原创。** 第三方内容保留各自的署名与许可，具体版本和改动见 [SOURCES.md](SOURCES.md)。这里不承诺持续同步上游、适配其他环境或提供支持。
+**本仓库不声明全部内容为原创。** 第三方内容保留各自的署名与许可，具体版本和改动见 [SOURCES.md](SOURCES.md)。收录的第三方 Skill 会跟踪上游，按需升级，不自动同步每次发布。这里不承诺适配其他环境或提供支持。
 
 ## 仓内维护
 
-| Skill | 适合做什么 | 运行条件 |
-| --- | --- | --- |
-| [drawio-skill](skills/drawio-skill/SKILL.md) | 画可编辑的架构图、流程图和时序图，导出后检查文字与连线 | draw.io 桌面版、Python 3。自动布局另需 Graphviz |
-| [svg-tech-diagram](skills/svg-tech-diagram/SKILL.md)（自编） | 绘制可编辑的 SVG 架构图、互联拓扑图和数据流图，也可按截图重绘 | 预览需要 `xmllint` 和 `rsvg-convert`（librsvg），视觉自检需要查看 PNG |
-| [skill-updates](skills/skill-updates/SKILL.md) | 比较已登记的 GitHub 来源，找出值得合入的改动 | Python 3 和已登录的 GitHub CLI |
+| Skill | 来源与版本 | 适合做什么 | 运行条件 |
+| --- | --- | --- | --- |
+| [drawio-skill](skills/drawio-skill/SKILL.md) | [Agents365-ai · 2.1.0](SOURCES.md#drawio-skill) | 画可编辑的架构图、流程图和时序图，导出后检查文字与连线 | draw.io 桌面版、Python 3。自动布局另需 Graphviz |
+| [svg-tech-diagram](skills/svg-tech-diagram/SKILL.md) | 自编 | 绘制可编辑的 SVG 架构图、互联拓扑图和数据流图，也可按截图重绘 | 预览需要 `xmllint` 和 `rsvg-convert`（librsvg），视觉自检需要查看 PNG |
+| [skill-updates](skills/skill-updates/SKILL.md) | 自编 | 检查已登记的上游发布、版本标签和提交，评估哪些变化值得合入 | Python 3 和已登录的 GitHub CLI |
 
-知乎文章同步和图片上传工具只在[来源表](SOURCES.md)中记录版本。安装脚本只链接 `skills/` 下的目录。
+知乎的文章同步与图片上传工具只在[来源表](SOURCES.md#知乎工具)登记和跟踪，不随本仓安装。安装脚本只链接 `skills/` 下的目录。
 
 ## 变更记录
 
@@ -29,7 +29,7 @@
 | 预览将创建的链接 | `python3 scripts/install.py` |
 | 只安装一项 | `python3 scripts/install.py --apply drawio-skill` |
 | 安装全部仓内 Skill | `python3 scripts/install.py --apply` |
-| 检查目录、元数据、脚本语法和 Git 索引 | `python3 scripts/validate.py`，需要 PyYAML |
+| 离线核对来源与版本、目录、元数据、脚本语法和 Git 索引 | `python3 scripts/validate.py`，需要 PyYAML |
 
 脚本把每个 Skill 链接到 `~/.agents/skills/`，同时识别已有的 `$CODEX_HOME/skills/` 链接。未设 `CODEX_HOME` 时使用 `~/.codex/skills/`。已有链接指向同一份源码时会复用。遇到同名目录、断链或其他目标时，整批停在预览阶段。
 
@@ -41,9 +41,9 @@
 
 在 Codex 里可以直接说「用 `$skill-updates` 看看 drawio-skill 最近改了什么，哪些值得合进来」。
 
-也可以运行 `python3 skills/skill-updates/scripts/check.py` 一次检查所有来源。命令末尾可加一个或多个名称。脚本只读取 GitHub 的提交信息，不会覆盖本机文件。
+也可以运行 `python3 skills/skill-updates/scripts/check.py` 检查所有已登记来源，末尾可加一个或多个名称。脚本按[来源表](SOURCES.md)读取 GitHub 的正式发布、标签和提交，列出当前基线、候选版本和差异链接。检查不会下载执行上游脚本、改动版本或覆盖本机文件。
 
-遇到「可能变动」时，先看差异，再决定要不要合入。上游仓库只改了 Skill 目录以外的文件时，脚本不会把这类提交算成该 Skill 的更新。根目录就是整个 Skill 的仓库按全仓比较。
+正式发布和默认分支的改动分开看。上游有新提交不代表已经发版；版本号相同也可能对应不同源码。只跟踪某个子目录时，忽略其他目录的提交。选定更新后，从原固定提交分别比较上游差异与本地修改，保留定制和署名，验证通过再更新基线。
 
 ## 收录与修改
 
