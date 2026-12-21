@@ -10,7 +10,9 @@ const nodemailer = require('nodemailer');
 const path = require('path');
 const os = require('os');
 const fs = require('fs');
-require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
+const { loadConfig } = require('./config');
+
+loadConfig();
 
 const NETEASE_DOMAINS = ['163.com', 'vip.163.com', '126.com', 'vip.126.com', '188.com', 'vip.188.com', 'yeah.net'];
 const CERTIFICATE_ERROR_CODES = new Set([
@@ -43,7 +45,7 @@ function validateReadPath(inputPath) {
 
   const allowedDirsStr = process.env.ALLOWED_READ_DIRS;
   if (!allowedDirsStr) {
-    throw new Error('ALLOWED_READ_DIRS not set in .env. File read operations are disabled.');
+    throw new Error('ALLOWED_READ_DIRS is not set in the email configuration. File read operations are disabled.');
   }
 
   const allowedDirs = allowedDirsStr.split(',').map((d) =>
@@ -304,7 +306,7 @@ function createTransporter() {
   };
 
   if (!config.host || !config.auth.user || !config.auth.pass) {
-    throw new Error('Missing SMTP configuration. Please set SMTP_HOST, SMTP_USER, and SMTP_PASS in .env');
+    throw new Error('Missing SMTP configuration. Please set SMTP_HOST, SMTP_USER, and SMTP_PASS in the email configuration file.');
   }
 
   return nodemailer.createTransport(config);

@@ -1,7 +1,7 @@
 {
   "name": "imap-smtp-email",
-  "version": "1.1.0",
-  "description": "Configurable IMAP/SMTP personal email skill for QClaw. Supports 163, 126, 188, yeah, Gmail, Outlook, QQ, Foxmail, Yahoo, Sina, Sohu, 139, Exmail QQ, Aliyun, and other standard providers.",
+  "version": "1.2.0",
+  "description": "Configurable IMAP/SMTP email skill for Codex, loading private credentials from a user-level file outside the skill directory.",
   "main": "scripts/imap.js",
   "scripts": {
     "check": "node scripts/imap.js check",

@@ -11,7 +11,9 @@ const { simpleParser } = require('mailparser');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
-require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
+const { loadConfig } = require('./config');
+
+loadConfig();
 
 // ──────────────────────────────────────────────────────────────
 // Monkey-patch: 修补 node-imap Parser 的 LIST/LSUB 解析
@@ -99,7 +101,7 @@ const RETRYABLE_NETWORK_CODES = new Set([
 function validateWritePath(dirPath) {
   const allowedDirsStr = process.env.ALLOWED_WRITE_DIRS;
   if (!allowedDirsStr) {
-    throw new Error('ALLOWED_WRITE_DIRS not set in .env. Attachment download is disabled.');
+    throw new Error('ALLOWED_WRITE_DIRS is not set in the email configuration. Attachment download is disabled.');
   }
 
   const resolved = path.resolve(dirPath.replace(/^~/, os.homedir()));
