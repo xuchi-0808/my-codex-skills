@@ -11,8 +11,11 @@
 | [drawio-skill](skills/drawio-skill/SKILL.md) | [Agents365-ai · 2.1.0](SOURCES.md#drawio-skill) | 画可编辑的架构图、流程图和时序图，导出后检查文字与连线 | draw.io 桌面版、Python 3。自动布局另需 Graphviz |
 | [svg-tech-diagram](skills/svg-tech-diagram/SKILL.md) | 自编 | 绘制可编辑的 SVG 架构图、互联拓扑图和数据流图，也可按截图重绘 | 预览需要 `xmllint` 和 `rsvg-convert`（librsvg），视觉自检需要查看 PNG |
 | [skill-updates](skills/skill-updates/SKILL.md) | 自编 | 检查已登记的上游发布、版本标签和提交，评估哪些变化值得合入 | Python 3 和已登录的 GitHub CLI |
+| [imap-smtp-email](skills/imap-smtp-email/SKILL.md) | 自编（QClaw 本地包改造） | 通过本地用户配置发送邮件和附件，查询及管理 IMAP 收件箱 | Node.js、npm；凭据放在用户配置目录，不进入仓库 |
 
 知乎的文章同步与图片上传工具只在[来源表](SOURCES.md#知乎工具)登记和跟踪，不随本仓安装。安装脚本只链接 `skills/` 下的目录。
+
+`imap-smtp-email` 的底层脚本基于旧 QClaw 本地安装包改造，来源与本地改动见 [SOURCES.md](SOURCES.md#imap-smtp-email)。它没有可固定的公开上游，因此不列入外部更新跟踪。
 
 ## 变更记录
 

@@ -32,8 +32,8 @@ def validate_sources(collection):
         if not origin:
             raise ValueError(f"README.md 缺少 {name} 的来源栏")
         if name not in records:
-            if origin != "自编":
-                raise ValueError(f"{name} 未在 SOURCES.md 登记，也未标明自编")
+            if not origin.startswith("自编"):
+                raise ValueError(f"{name} 未在 SOURCES.md 登记，也未标明自编或本地改造")
             continue
         record = records[name]
         if origin != f"[{record.author} · {record.version}](SOURCES.md#{name})":
@@ -65,8 +65,11 @@ def validate_entry(directory, source):
         if f"({source.url})" not in text[header.end():]:
             raise ValueError(f"{directory.name} 的正文缺少 SOURCES.md 中的固定源码链接")
     for item in directory.rglob("*"):
+        relative = item.relative_to(directory)
+        if {"node_modules", "__pycache__", ".venv"}.intersection(relative.parts):
+            continue
         if item.is_symlink():
-            raise ValueError(f"包内含软链接 {item.relative_to(directory)}")
+            raise ValueError(f"包内含软链接 {relative}")
         if item.suffix == ".py":
             ast.parse(item.read_bytes(), filename=str(item))
         if item.suffix == ".json":
