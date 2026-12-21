@@ -9,35 +9,40 @@ from pathlib import Path
 from install import SKILLS, sources
 
 sys.path.insert(0, str(SKILLS / "skill-updates" / "scripts"))
-from upstreams import load_records
+from upstreams import INCLUDED, UNVERSIONED, load_records
 
 try:
     import yaml
 except ImportError:
-    sys.exit("校验需要 PyYAML，请使用已有 PyYAML 的 Python 3 环境。")
+    sys.exit("Validation requires a Python 3 environment with PyYAML installed.")
 
 
 def validate_sources(collection):
     root = SKILLS.parent
-    records = load_records(root / "SOURCES.md")
+    source_path = root / "SOURCES.md"
+    records = load_records(source_path)
+    notes = set(re.findall(r"^## ([a-z0-9-]+)$", source_path.read_text(encoding="utf-8"), re.M))
     readme = (root / "README.md").read_text(encoding="utf-8")
     origins = dict(re.findall(
         r"^\|\s*\[([a-z0-9-]+)\]\(skills/\1/SKILL\.md\)\s*\|\s*([^|]+?)\s*\|", readme, re.M
     ))
     for name, record in records.items():
-        if (record.mode == "仓内维护") != (name in collection):
-            raise ValueError(f"{name} 在 SOURCES.md 的收录方式与 skills/ 不符")
+        if (record.mode == INCLUDED) != (name in collection):
+            raise ValueError(f"{name}: mode in SOURCES.md does not match the contents of skills/")
     for name in collection:
         origin = origins.get(name)
         if not origin:
-            raise ValueError(f"README.md 缺少 {name} 的来源栏")
-        if name not in records:
-            if not origin.startswith("自编"):
-                raise ValueError(f"{name} 未在 SOURCES.md 登记，也未标明自编或本地改造")
+            raise ValueError(f"{name}: missing origin in README.md")
+        record = records.get(name)
+        if not record and origin == "Original":
             continue
-        record = records[name]
-        if origin != f"[{record.author} · {record.version}](SOURCES.md#{name})":
-            raise ValueError(f"{name} 的 README.md 署名或版本与 SOURCES.md 不符")
+        if record:
+            if origin != f"[{record.author} · {record.version}](SOURCES.md#{name})":
+                raise ValueError(f"{name}: README.md attribution or version differs from SOURCES.md")
+        elif not re.fullmatch(rf"Adapted from \[[^\[\]]+\]\(SOURCES\.md#{name}\)", origin):
+            raise ValueError(f"{name}: expected an original skill, documented adaptation, or pinned source")
+        if name not in notes:
+            raise ValueError(f"{name}: missing source notes in SOURCES.md")
     return records
 
 
@@ -45,31 +50,31 @@ def validate_entry(directory, source):
     text = (directory / "SKILL.md").read_text(encoding="utf-8")
     header = re.match(r"\A---\n(.+?)\n---\n", text, re.DOTALL)
     if not header or not text[header.end():].strip():
-        raise ValueError("需要 YAML 头部和正文")
+        raise ValueError("SKILL.md needs YAML front matter and body text")
     metadata = yaml.safe_load(header.group(1))
     if not isinstance(metadata, dict) or metadata.get("name") != directory.name:
-        raise ValueError("name 必须与目录名相同")
+        raise ValueError("The skill name must match the directory name")
     description = metadata.get("description")
     if not isinstance(description, str) or not 1 <= len(description.strip()) <= 1024:
-        raise ValueError("description 需为 1 到 1024 个字符")
+        raise ValueError("The description must contain 1 to 1024 characters")
     if description.strip().startswith("[TODO:") or re.search(r"[<>]", description):
-        raise ValueError("description 仍含占位符或尖括号")
+        raise ValueError("The description contains a placeholder or angle brackets")
     if source:
         details = metadata.get("metadata")
         if not isinstance(details, dict) or details.get("author") != source.author:
-            raise ValueError(f"{directory.name} 的 metadata.author 与 SOURCES.md 不符")
-        if str(details.get("version", "未标版")) != source.version:
-            raise ValueError(f"{directory.name} 的 metadata.version 与 SOURCES.md 不符")
+            raise ValueError(f"{directory.name}: metadata.author differs from SOURCES.md")
+        if str(details.get("version", UNVERSIONED)) != source.version:
+            raise ValueError(f"{directory.name}: metadata.version differs from SOURCES.md")
         if metadata.get("license") != source.license:
-            raise ValueError(f"{directory.name} 的 license 与 SOURCES.md 不符")
+            raise ValueError(f"{directory.name}: license differs from SOURCES.md")
         if f"({source.url})" not in text[header.end():]:
-            raise ValueError(f"{directory.name} 的正文缺少 SOURCES.md 中的固定源码链接")
+            raise ValueError(f"{directory.name}: SKILL.md must link to the source pinned in SOURCES.md")
     for item in directory.rglob("*"):
         relative = item.relative_to(directory)
         if {"node_modules", "__pycache__", ".venv"}.intersection(relative.parts):
             continue
         if item.is_symlink():
-            raise ValueError(f"包内含软链接 {relative}")
+            raise ValueError(f"Symlink inside the skill directory: {relative}")
         if item.suffix == ".py":
             ast.parse(item.read_bytes(), filename=str(item))
         if item.suffix == ".json":
@@ -90,11 +95,11 @@ def validate_index():
         meta, name = entry.split("\t", 1)
         path = Path(name)
         if meta.startswith(("120000 ", "160000 ")):
-            raise ValueError(f"索引含软链接或嵌套仓库 {name}")
+            raise ValueError(f"Symlink or nested repository in the Git index: {name}")
         if blocked.intersection(path.parts) or path.name == ".env" or path.name.startswith(".env."):
-            raise ValueError(f"索引含本机文件 {name}")
+            raise ValueError(f"Local file in the Git index: {name}")
         if path.suffix.lower() in {".pem", ".key", ".p12", ".pfx", ".pyc"}:
-            raise ValueError(f"索引含需要移除的文件 {name}")
+            raise ValueError(f"Remove this file from the Git index: {name}")
 
 
 def main():
@@ -103,12 +108,12 @@ def main():
         validate_index()
         records = validate_sources(collection)
         for directory in collection.values():
-            print(f"检查  {directory.name}", flush=True)
+            print(f"Checking  {directory.name}", flush=True)
             validate_entry(directory, records.get(directory.name))
     except (OSError, ValueError, SyntaxError, yaml.YAMLError, subprocess.CalledProcessError) as error:
         print(error, file=sys.stderr)
         return 1
-    print(f"{len(collection)} 项通过，{len(records)} 条上游来源及 Git 索引检查通过")
+    print(f"Validation passed for {len(collection)} skills, {len(records)} upstream sources, and the Git index.")
     return 0
 
 

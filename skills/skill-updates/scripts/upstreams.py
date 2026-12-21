@@ -6,6 +6,9 @@ LINK = re.compile(
     r"\[([a-z0-9]+(?:-[a-z0-9]+)*)\]\((https://github\.com/([A-Za-z0-9-]+/[\w.-]+)/tree/"
     r"([0-9a-fA-F]{40})(?:/([\w./-]+))?)\)"
 )
+INCLUDED = "Included"
+REFERENCE_ONLY = "Reference only"
+UNVERSIONED = "Unversioned"
 
 
 @dataclass(frozen=True)
@@ -32,23 +35,28 @@ def load_records(path, *, allow_legacy=False):
             continue
         match = LINK.fullmatch(fields[0])
         if not match:
-            raise ValueError(f"{path}:{number} 来源链接需指向 GitHub 完整提交号和目录")
+            raise ValueError(f"{path}:{number}: expected a GitHub tree link with a full commit SHA")
         name, url, project, baseline, subpath = match.groups()
         if project.split("/")[1] in (".", "..") or (subpath and set(subpath.split("/")) & {"", ".", ".."}):
-            raise ValueError(f"{name} 的来源路径无效")
+            raise ValueError(f"{name}: invalid source path")
         if name in records:
-            raise ValueError(f"{name} 在来源表中重复")
+            raise ValueError(f"{name}: duplicate source entry")
         if allow_legacy and len(fields) == 3:
-            details = ("", "旧表仅按提交检查", "", "旧表", "Commit")
+            details = ("", "commit only", "", "Legacy", "Commit")
         else:
             if len(fields) != 6 or not all(fields):
-                raise ValueError(f"{name} 需填写来源、署名、版本、许可、收录方式和更新渠道")
-            if fields[4] not in ("仓内维护", "仅记录来源"):
-                raise ValueError(f"{name} 收录方式无效：{fields[4]}")
+                raise ValueError(f"{name}: expected source, author, version, license, mode, and channel")
+            if allow_legacy:
+                # Only explicit --sources files may use the former table labels.
+                fields[4] = {"仓内维护": INCLUDED, "仅记录来源": REFERENCE_ONLY}.get(fields[4], fields[4])
+                if fields[2] == "未标版":
+                    fields[2] = UNVERSIONED
+            if fields[4] not in (INCLUDED, REFERENCE_ONLY):
+                raise ValueError(f"{name}: invalid mode {fields[4]!r}")
             if fields[5] not in ("Release", "Tag", "Commit"):
-                raise ValueError(f"{name} 更新渠道无效：{fields[5]}")
+                raise ValueError(f"{name}: invalid update channel {fields[5]!r}")
             details = fields[1:]
         records[name] = Source(name, url, project, baseline.lower(), subpath or "", *details)
     if not records:
-        raise ValueError("来源表为空")
+        raise ValueError("The sources table is empty")
     return records
