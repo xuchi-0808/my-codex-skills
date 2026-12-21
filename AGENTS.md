@@ -34,6 +34,12 @@
 - 查询更新时，先运行 `python3 skills/skill-updates/scripts/check.py`，按名称限定范围。按 [skill-updates](skills/skill-updates/SKILL.md) 比较旧基线、上游候选和本地修改，按用户授权合入。禁止整目录覆盖；完整采用并验证后才移动基线，部分回移的补丁单独记录。
 - 用户配置、私有路径、认证材料、运行数据和个人工作记录不进入公开历史。不要从安装目录整包复制 `.git`、`.env`、缓存和依赖。
 
+## 原版直装插件
+
+- 直接安装官方原版、不准备改动代码或说明的第三方插件，只登记在 `UNMODIFIED_PLUGINS.md`，用于换机时找回常用插件。写入官方 GitHub 仓库地址、用途和必要的安装提示；只列实际使用的项目，不收集泛推荐或 Codex 内置能力。
+- 这类插件不复制进 `skills/`，不进入 `SOURCES.md`、更新检查或 `scripts/install.py`，也不在本仓固定版本。安装、启用和升级均由用户直接从上游完成。
+- 一旦需要对某个插件做本地改造，先把它从原版清单移出，再按第三方 Skill 的普通流程放入 `skills/<name>/`，在 `SOURCES.md` 固定提交、版本、许可并记录本地差异。
+
 ## 验证与交付
 
 - 在仓库根目录运行 `python3 scripts/validate.py` 和 `python3 scripts/install.py`。后者默认只预览，实际安装或迁移按当次授权操作。
