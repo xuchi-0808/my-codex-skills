@@ -20,6 +20,12 @@
 - [图形索引及署名](skills/drawio-skill/data/SHAPE-INDEX-NOTICE.md)、形状检索脚本和 Mermaid 参考资料涉及 [jgraph/drawio-mcp](https://github.com/jgraph/drawio-mcp)，随附 [Apache-2.0 许可](skills/drawio-skill/data/LICENSE-drawio-mcp)。
 - [图标名称清单](skills/drawio-skill/data/lobe-icons.json) 对应 [Lobe Icons v1.91.0](https://github.com/lobehub/lobe-icons/tree/v1.91.0)，随附 [MIT 许可](skills/drawio-skill/data/LICENSE-lobe-icons)。仓内没有打包其图标文件。
 
+## imap-smtp-email
+
+本项未列入上表，因为没有可公开核验的上游仓库与固定提交。底层 `scripts/smtp.js`、`scripts/imap.js` 和依赖清单来自本机 QClaw 安装的 `imap-smtp-email` 包；迁移时记录的本地元数据为 `_meta.json` version `0.0.9`、`package.json` version `1.1.0`、author `QClaw`、license `MIT`，未随包提供独立许可正文。
+
+本仓维护的 Codex 版本移除了 QClaw 凭证服务依赖，并把配置改为从 `IMAP_SMTP_EMAIL_CONFIG` 或用户配置目录加载。真实账号、授权码和文件访问范围只保存在仓外，仓库仅保留 [配置模板](skills/imap-smtp-email/config.example.env) 和 [来源说明](skills/imap-smtp-email/NOTICE.md)。
+
 ## 知乎工具
 
 - [zhihu/zhihu-mediacloud-uploader](https://github.com/zhihu/zhihu-mediacloud-uploader) 的 [v0.2.0 标签](https://github.com/zhihu/zhihu-mediacloud-uploader/tree/v0.2.0) 对应表中提交，跟踪[版本标签](https://github.com/zhihu/zhihu-mediacloud-uploader/tags)。
