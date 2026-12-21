@@ -10,6 +10,8 @@ Each link in the first column pins an **exact upstream commit and directory**. T
 
 `Included` means the repository ships an installable copy. For a `Reference only` entry, the repository tracks the external version without distributing or installing it.
 
+Plugins installed directly from their official distributions and kept unmodified are intentionally absent from this table. They live in [UNMODIFIED_PLUGINS.md](UNMODIFIED_PLUGINS.md), have no local revision pin, and are not checked by `skill-updates`.
+
 The update checker looks at each project’s default branch. The update channel determines what else it checks.
 
 - **Release** checks the latest stable GitHub release.

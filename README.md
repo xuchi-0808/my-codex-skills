@@ -1,6 +1,6 @@
 # my-codex-skills
 
-These are the Codex skills I use for diagrams, email, and tracking upstream updates. I keep my own skills alongside adaptations of other authors’ work. See [Sources and versions](SOURCES.md) for the original authors, licenses, exact revisions, and local changes.
+These are the Codex skills I use for diagrams, email, and tracking upstream updates. I keep my own skills alongside adaptations of other authors’ work. See [Sources and versions](SOURCES.md) for the original authors, licenses, exact revisions, and local changes, and [Unmodified third-party plugins](UNMODIFIED_PLUGINS.md) for official plugins I install directly without local changes.
 
 I maintain this collection for personal use. I adopt upstream changes selectively and make no guarantees about support or compatibility with other environments.
 
@@ -14,6 +14,10 @@ I maintain this collection for personal use. I adopt upstream changes selectivel
 | [imap-smtp-email](skills/imap-smtp-email/SKILL.md) | Adapted from [QClaw](SOURCES.md#imap-smtp-email) | Send email and attachments over SMTP and manage an IMAP inbox using local configuration. | Node.js and npm. Keep credentials outside the repository. |
 
 The installer links only directories under `skills/`. I track the [Zhihu tools](SOURCES.md#zhihu-tools) for reference only. The email skill comes from a local QClaw package without a verifiable public upstream, so the update checker skips it.
+
+## Unmodified third-party plugins
+
+[Unmodified third-party plugins](UNMODIFIED_PLUGINS.md) is the pointer list for a new machine. These plugins are installed and updated from their official upstream and are never copied into this repository. Once a plugin needs local adaptation, it moves out of that list and into the maintained skills above.
 
 ## Local setup
 
@@ -45,6 +49,7 @@ The checker reports default branch activity separately from releases. Two commit
 I develop and use these skills on `dev`. After validation, I merge changes into the default branch, `main`, through [pull requests](https://github.com/xuchi-0808/my-codex-skills/pulls?q=is%3Apr+base%3Amain+head%3Adev+sort%3Aupdated-desc). Each PR explains the motivation, impact, and checks performed. Public documentation and GitHub updates are in English. Individual skills may use other languages.
 
 - Keep each skill in `skills/<name>/` and describe when and how to use it in `SKILL.md`.
+- Do not import third-party projects that I only use unmodified. List their official repository in [UNMODIFIED_PLUGINS.md](UNMODIFIED_PLUGINS.md) instead.
 - For third-party work, record the repository, directory, exact commit, and license. Keep required scripts, templates, credits, and license files. If redistribution rights are unclear, link to the source only.
 - Commit upstream imports separately from local changes so they are easy to compare or revert. Each component retains its own licensing terms. There is no blanket license for the collection.
 - Keep account settings, credentials, private materials, and runtime artifacts out of the repository.
