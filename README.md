@@ -1,6 +1,6 @@
 # my-codex-skills
 
-These are the Codex skills I use for diagrams, email, and tracking upstream updates. I keep my own skills alongside adaptations of other authors’ work. See [Sources and versions](SOURCES.md) for the original authors, licenses, exact revisions, and local changes, and [Unmodified third-party plugins](UNMODIFIED_PLUGINS.md) for official plugins I install directly without local changes.
+These are the Codex skills I use for diagrams, email, Codex subagent settings, and tracking upstream updates. I keep my own skills alongside adaptations of other authors’ work. See [Sources and versions](SOURCES.md) for the original authors, licenses, exact revisions, and local changes, and [Unmodified third-party plugins](UNMODIFIED_PLUGINS.md) for official plugins I install directly without local changes.
 
 I maintain this collection for personal use. I adopt upstream changes selectively and make no guarantees about support or compatibility with other environments.
 
@@ -12,6 +12,7 @@ I maintain this collection for personal use. I adopt upstream changes selectivel
 | [svg-tech-diagram](skills/svg-tech-diagram/SKILL.md) | Original | Draw editable SVG architecture, interconnect, and data flow diagrams or recreate them from screenshots. | `xmllint` and `rsvg-convert` (librsvg) for previews, plus a way to inspect PNGs. |
 | [skill-updates](skills/skill-updates/SKILL.md) | Original | Compare pinned sources with upstream releases, tags, and commits to decide which changes to adopt. | Python 3 and an authenticated GitHub CLI (`gh`). |
 | [imap-smtp-email](skills/imap-smtp-email/SKILL.md) | Adapted from [QClaw](SOURCES.md#imap-smtp-email) | Send email and attachments over SMTP and manage an IMAP inbox using local configuration. | Node.js and npm. Keep credentials outside the repository. |
+| [codex-subagent-version](skills/codex-subagent-version/SKILL.md) | Original | Audit Codex subagent V1/V2 settings and threads; rebuild the active model catalog as all V1 or convert an existing V2 thread in place. | Python 3. The Magpie layout applies only when Magpie owns the Codex model catalog. |
 
 The installer links only directories under `skills/`. I track the [Zhihu tools](SOURCES.md#zhihu-tools) for reference only. The email skill comes from a local QClaw package without a verifiable public upstream, so the update checker skips it.
 
