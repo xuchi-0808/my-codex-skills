@@ -1,11 +1,14 @@
 ---
 name: mirroir
 description: "Drive a real iPhone through macOS iPhone Mirroring with the mirroir MCP tools: read the screen, tap, type, swipe, open apps, and replay skills. Use whenever a task needs the user's phone."
+license: Apache-2.0
 homepage: https://mirroir.dev
-metadata: {"openclaw":{"emoji":"📱","os":["darwin"],"requires":{"bins":["mirroir-mcp"]},"install":[{"id":"brew","kind":"brew","formula":"jfarcand/tap/mirroir-mcp","bins":["mirroir-mcp"],"label":"Install mirroir with Homebrew"},{"id":"node","kind":"node","package":"mirroir-mcp","bins":["mirroir-mcp"],"label":"Install mirroir with npm"}]}}
+metadata: {"openclaw":{"emoji":"📱","os":["darwin"],"requires":{"bins":["mirroir-mcp"]},"install":[{"id":"brew","kind":"brew","formula":"jfarcand/tap/mirroir-mcp","bins":["mirroir-mcp"],"label":"Install mirroir with Homebrew"},{"id":"node","kind":"node","package":"mirroir-mcp","bins":["mirroir-mcp"],"label":"Install mirroir with npm"}]},"author":"jfarcand","version":"0.58.1"}
 ---
 
 # Driving an iPhone with mirroir
+
+Upstream: [jfarcand/mirroir-mcp](https://github.com/jfarcand/mirroir-mcp/tree/36e1e176af4e20692c212c2936387983c32c729e/Sources/mirroir-mcp), version 0.58.1 ([Apache-2.0](LICENSE)). The manual text is reproduced from `mirroir-mcp 0.58.1 skill`; local changes record the Codex metadata and this attribution.
 
 mirroir drives the user's own iPhone through macOS iPhone Mirroring: you see the screen as text with tap points, and you tap, type and swipe on the real device. The phone is the user's, with their accounts and data on it, so every action is real.
 
@@ -17,11 +20,12 @@ Skip this when the mirroir tools are already available. mirroir needs macOS 15 o
 - Codex: `codex mcp add mirroir -- npx -y mirroir-mcp`
 - OpenClaw: `openclaw mcp add mirroir --command mirroir-mcp`
 
-Then run `mirroir-mcp doctor`: every line that does not pass names its fix. Screen Recording and Accessibility are granted by the user, to the app that runs the server; tell them which pane and which app, and never change a permission yourself. The full guide is https://github.com/jfarcand/mirroir-mcp/blob/main/docs/onboarding.md.
+Then run `mirroir-mcp doctor`: every line that does not pass names its fix. Screen Recording and Accessibility are granted by the user, to the app that runs the server; tell them which pane and which app, and never change a permission yourself. The full guide is <https://github.com/jfarcand/mirroir-mcp/blob/main/docs/onboarding.md>.
 
 ## Working method
 
 mirroir drives the user's real iPhone through macOS iPhone Mirroring. Work in small, checked steps:
+
 1. Look first: describe_screen lists visible text with tap points. Pass omit_screenshot, and query/text_only to read one value. Never estimate coordinates from a screenshot.
 2. Before each action, name the change you expect. Act once, then check that it happened.
 3. If the screen did not change, do not repeat the same action: read the screen again and choose differently.
