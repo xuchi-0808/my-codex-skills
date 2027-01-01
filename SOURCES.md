@@ -7,7 +7,6 @@ Each link in the first column pins an **exact upstream commit and directory**. T
 | [drawio-skill](https://github.com/Agents365-ai/drawio-skill/tree/2ee141e0ff183ce76dc405370aeb142c6961aa45/skills/drawio-skill) | Agents365-ai | 2.1.0 | MIT | Included | Release |
 | [zhihu-mediacloud-uploader](https://github.com/zhihu/zhihu-mediacloud-uploader/tree/9c3cd9e8fd2ec959272285ae9e31ae2cea90481c) | zhihu | 0.2.0 | MIT (declared in SKILL.md) | Reference only | Tag |
 | [zhihu-sync](https://github.com/zhihu/ZhihuSync/tree/420a19d305e67960ad1c4eaca651e5aca406f370) | zhihu | 0.1.12 | MIT (declared in SKILL.md) | Reference only | Commit |
-| [mirroir](https://github.com/jfarcand/mirroir-mcp/tree/36e1e176af4e20692c212c2936387983c32c729e/Sources/mirroir-mcp) | jfarcand | 0.58.1 | Apache-2.0 | Included | Release |
 
 `Included` means the repository ships an installable copy. For a `Reference only` entry, the repository tracks the external version without distributing or installing it.
 
@@ -45,9 +44,3 @@ The Codex adaptation removes the dependency on QClaw’s credential service. It 
 - [zhihu/ZhihuSync](https://github.com/zhihu/ZhihuSync) declares version 0.1.12 in its [skill metadata](https://github.com/zhihu/ZhihuSync/blob/420a19d305e67960ad1c4eaca651e5aca406f370/SKILL.md). The checker follows [default branch commits](https://github.com/zhihu/ZhihuSync/commits/main/).
 
 Both pinned versions declare MIT in `SKILL.md` and lack a complete license file. This repository tracks the two projects independently and carries no copies or local patches. Each upstream project manages its own uploads, account authorization, and runtime dependencies.
-
-## mirroir
-
-[jfarcand/mirroir-mcp](https://github.com/jfarcand/mirroir-mcp) published [v0.58.1](https://github.com/jfarcand/mirroir-mcp/releases/tag/v0.58.1) at `36e1e17`. The skill is not a static file in the repository: `mirroir-mcp skill` prints the operating manual defined in [OperatingManual.swift](https://github.com/jfarcand/mirroir-mcp/blob/36e1e176af4e20692c212c2936387983c32c729e/Sources/mirroir-mcp/OperatingManual.swift), and `mirroir-mcp skill --install` writes it into the Claude Code, Codex, and OpenClaw skill directories. This repository copies the Codex form printed by the 0.58.1 binary. The upstream project also ships a `--portable` variant with Agent Skills front matter only.
-
-The MCP server is installed separately with `codex mcp add mirroir -- npx -y mirroir-mcp@0.58.1` and is not bundled here. Local changes are limited to metadata, attribution, and formatting: `license`, `metadata.author`, and `metadata.version` were added to the front matter, the body starts with a link to the pinned source, one bare URL became an angle-bracket link, and a blank line was added before the numbered list for markdownlint. The wording is unchanged. The upstream Apache-2.0 license is included as `LICENSE`.
